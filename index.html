@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d4145a;
+            --secondary: #fbb03b;
+            --bg-color: #1a1a1a;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: black;
+            height: 100vh;
+            overflow: hidden;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Video/Imagen de fondo difuminada */
+        .bg-video {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0.4;
+            filter: blur(8px);
+        }
+
+        /* --- PANTALLA DE BLOQUEO (INTRO) --- */
+        #lock-screen {
+            position: absolute;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .heart-btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(212, 20, 90, 0.6);
+            animation: pulse 2s infinite;
+            font-size: 2rem;
+            color: white;
+            transition: transform 0.3s;
+        }
+
+        .heart-btn:active { transform: scale(0.9); }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 20, 90, 0.7); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 20px rgba(212, 20, 90, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 20, 90, 0); }
+        }
+
+        /* --- TARJETA PRINCIPAL --- */
+        .main-container {
+            width: 90%; max-width: 450px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 1s ease 0.5s;
+        }
+
+        .profile-img {
+            width: 120px; height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255,255,255,0.5);
+            margin-top: -70px;
+            background: white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin: 15px 0;
+            background: linear-gradient(to right, #fff, #fbb03b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .typewriter-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            min-height: 120px;
+            margin-bottom: 20px;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .music-control {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+            margin-top: 10px;
+        }
+
+        /* --- LLUVIA DE CORAZONES --- */
+        .heart-rain {
+            position: fixed; top: -10vh;
+            color: var(--primary);
+            font-size: 1rem;
+            animation: fall linear forwards;
+            z-index: 50;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+    </audio>
+
+    <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=2070" class="bg-video" alt="Fondo Romántico">
+
+    <div id="lock-screen">
+        <p style="color: white; margin-bottom: 20px; font-weight: 300; letter-spacing: 2px;">TIENES UNA SORPRESA</p>
+        <button class="heart-btn" onclick="openGift()">🎁</button>
+    </div>
+
+    <div class="main-container" id="main-card">
+        <img src="https://images.unsplash.com/photo-1585155967849-91c73653ace3?q=80&w=1770" class="profile-img" alt="Detalle">
+        
+        <h1>Feliz San Valentín</h1>
+        
+        <p class="typewriter-text" id="message"></p>
+        
+        <div class="music-control">
+            🎶 Escuchando: Nuestra Melodía
+        </div>
+    </div>
+
+    <script>
+        // EL MENSAJE PARA ELLA (Edítalo aquí entre las comillas)
+        const textToType = "Hola [Nombre de Ella]... ❤️\n\nQuería hacer algo diferente para decirte lo especial que eres.\nNo soy programador, pero hice esto pensando en ti.\nEspero que este San Valentín sea tan increíble como tu sonrisa.\n\nMe encantas.";
+
+        function openGift() {
+            // 1. Quitar pantalla de bloqueo
+            const lock = document.getElementById('lock-screen');
+            lock.style.transform = 'translateY(-100%)';
+            
+            // 2. Reproducir música (requiere interacción del usuario)
+            const audio = document.getElementById('bg-music');
+            audio.volume = 0.4; // Volumen suave
+            audio.play().catch(e => console.log("Audio autoplay bloqueado por navegador"));
+
+            // 3. Mostrar tarjeta
+            const card = document.getElementById('main-card');
+            card.style.opacity = '1';
+            card.style.transform = 'scale(1)';
+
+            // 4. Iniciar efecto de escritura después de 1 segundo
+            setTimeout(() => {
+                typeWriter(textToType, 'message');
+            }, 1000);
+
+            // 5. Iniciar lluvia
+            startRain();
+        }
+
+        // Función de efecto máquina de escribir
+        function typeWriter(text, elementId) {
+            let i = 0;
+            const element = document.getElementById(elementId);
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    if (text.charAt(i) === '\n') {
+                        element.innerHTML += '<br>';
+                    } else {
+                        element.innerHTML += text.charAt(i);
+                    }
+                    i++;
+                    setTimeout(type, 50); // Velocidad de escritura
+                }
+            }
+            type();
+        }
+
+        // Función de lluvia de emojis
+        function startRain() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-rain');
+                heart.innerText = Math.random() > 0.5 ? '❤️' : '🧸'; // Alterna entre corazón y osito
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+                document.body.appendChild(heart);
+
+                setTimeout(() => heart.remove(), 5000);
+            }, 200);
+        }
+    </script>
+</body>
+</html>
